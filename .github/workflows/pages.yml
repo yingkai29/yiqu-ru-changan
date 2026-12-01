@@ -40,8 +40,7 @@ jobs:
               return hashlib.sha256(target.read_bytes()).hexdigest()
 
           with ThreadPoolExecutor(max_workers=8) as pool:
-              checksums = '
-'.join(pool.map(download, files))
+              checksums = '\n'.join(pool.map(download, files))
           digest = hashlib.sha256(checksums.encode()).hexdigest()
           if digest != os.environ['RELEASE_DIGEST']:
               raise ValueError(f'Release checksum mismatch: {digest}')
