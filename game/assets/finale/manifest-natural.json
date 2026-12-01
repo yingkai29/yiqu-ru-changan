@@ -1,0 +1,112 @@
+[
+  {
+    "name": "natural_guzheng_01",
+    "file": "natural_guzheng_01.wav",
+    "use": "古筝拨弦 · 选项确认",
+    "duration": 2.8,
+    "pack": "实录剪辑 · Pufermufin",
+    "source": "https://freesound.org/people/Pufermufin/sounds/396868/",
+    "license": "CC0-1.0",
+    "start_sec": 1.96
+  },
+  {
+    "name": "natural_guzheng_02",
+    "file": "natural_guzheng_02.wav",
+    "use": "古筝余韵 · 声纹初醒",
+    "duration": 2.76,
+    "pack": "实录剪辑 · Pufermufin",
+    "source": "https://freesound.org/people/Pufermufin/sounds/396868/",
+    "license": "CC0-1.0",
+    "start_sec": 11.88
+  },
+  {
+    "name": "natural_guzheng_03",
+    "file": "natural_guzheng_03.wav",
+    "use": "古筝轻响 · 物件拾取",
+    "duration": 2.36,
+    "pack": "实录剪辑 · Pufermufin",
+    "source": "https://freesound.org/people/Pufermufin/sounds/396868/",
+    "license": "CC0-1.0",
+    "start_sec": 14.740000000000002
+  },
+  {
+    "name": "natural_guzheng_04",
+    "file": "natural_guzheng_04.wav",
+    "use": "古筝清音 · 回应",
+    "duration": 2.8,
+    "pack": "实录剪辑 · Pufermufin",
+    "source": "https://freesound.org/people/Pufermufin/sounds/396868/",
+    "license": "CC0-1.0",
+    "start_sec": 17.200000000000003
+  },
+  {
+    "name": "natural_guzheng_05",
+    "file": "natural_guzheng_05.wav",
+    "use": "古筝弦音 · 界面展开",
+    "duration": 2.24,
+    "pack": "实录剪辑 · Pufermufin",
+    "source": "https://freesound.org/people/Pufermufin/sounds/396868/",
+    "license": "CC0-1.0",
+    "start_sec": 21.880000000000003
+  },
+  {
+    "name": "natural_guzheng_06",
+    "file": "natural_guzheng_06.wav",
+    "use": "古筝回声 · 章节落定",
+    "duration": 2.4,
+    "pack": "实录剪辑 · Pufermufin",
+    "source": "https://freesound.org/people/Pufermufin/sounds/396868/",
+    "license": "CC0-1.0",
+    "start_sec": 24.220000000000002
+  },
+  {
+    "name": "natural_wood_07",
+    "file": "natural_wood_07.wav",
+    "use": "木块轻扣 · 按钮反馈",
+    "duration": 0.475,
+    "pack": "实录剪辑 · thomasjaunism",
+    "source": "https://freesound.org/people/thomasjaunism/sounds/218461/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  },
+  {
+    "name": "natural_bamboo_08",
+    "file": "natural_bamboo_08.wav",
+    "use": "竹片轻击 · 文字推进",
+    "duration": 0.312,
+    "pack": "实录剪辑 · PercussionFiend",
+    "source": "https://freesound.org/people/PercussionFiend/sounds/66220/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  },
+  {
+    "name": "natural_paper_09",
+    "file": "natural_paper_09.wav",
+    "use": "纸页实录 · 古谱翻页",
+    "duration": 1.13,
+    "pack": "实录剪辑 · BenjaminNelan",
+    "source": "https://freesound.org/people/BenjaminNelan/sounds/353125/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  },
+  {
+    "name": "natural_bowl_10",
+    "file": "natural_bowl_10.wav",
+    "use": "颂钵软槌 · 声纹点亮",
+    "duration": 5.0,
+    "pack": "实录剪辑 · s-light",
+    "source": "https://freesound.org/people/s-light/sounds/415137/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  },
+  {
+    "name": "natural_windchime_11",
+    "file": "natural_windchime_11.wav",
+    "use": "风铃实录 · 空间氛围",
+    "duration": 4.0,
+    "pack": "实录剪辑 · Kinoton",
+    "source": "https://freesound.org/people/Kinoton/sounds/376001/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  }
+]

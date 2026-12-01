@@ -1,0 +1,32 @@
+[
+  {
+    "name": "natural_bamboo_08",
+    "file": "natural_bamboo_08.wav",
+    "use": "竹片轻击 · 文字推进",
+    "duration": 0.312,
+    "pack": "实录剪辑 · PercussionFiend",
+    "source": "https://freesound.org/people/PercussionFiend/sounds/66220/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  },
+  {
+    "name": "natural_paper_09",
+    "file": "natural_paper_09.wav",
+    "use": "纸页实录 · 古谱翻页",
+    "duration": 1.13,
+    "pack": "实录剪辑 · BenjaminNelan",
+    "source": "https://freesound.org/people/BenjaminNelan/sounds/353125/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  },
+  {
+    "name": "natural_bowl_10",
+    "file": "natural_bowl_10.wav",
+    "use": "颂钵软槌 · 声纹点亮",
+    "duration": 5.0,
+    "pack": "实录剪辑 · s-light",
+    "source": "https://freesound.org/people/s-light/sounds/415137/",
+    "license": "CC0-1.0",
+    "start_sec": 0
+  }
+]

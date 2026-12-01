@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#130f0b"><meta name="description" content="一曲入长安。寻四方之声，续一卷未完之谱。从四幕寻声，到亲手续写一曲长安。">
+ <meta name="changan-build" content="integrated-four-acts-20261105 roadshow-links-20261105"><title>一曲入长安</title>
+ <link rel="icon" href="assets/ui/heading-jewel.svg" type="image/svg+xml">
+ <link rel="preload" href="assets/scenes/cover.webp" as="image">
+ <link rel="preload" href="assets/fonts/ChanganHuiwen.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="preload" href="assets/fonts/ChanganXiangcui.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="stylesheet" href="game.css"><link rel="stylesheet" href="shared-fonts.css">
+ <script src="display.js"></script><script src="roadshow.js"></script><script defer src="journey.js"></script><script defer src="config.js"></script><script defer src="audio.js"></script><script defer src="chapters/demo.js"></script><script defer src="finale/catalog.js"></script><script defer src="finale/score.js"></script><script defer src="finale/finale.js"></script><script defer src="acts/runtime.js"></script><script defer src="acts/act3/main.js"></script><script defer src="acts/act4/main.js"></script><script defer src="views.js"></script><script defer src="game.js"></script>
+<link rel="stylesheet" href="journey.css"></head>
+<body>
+ <main id="game" data-scene="cover" aria-label="一曲入长安，互动序章">
+  <div id="backdrops" aria-hidden="true"><img id="bg-a" class="backdrop active" src="assets/scenes/cover.webp" alt=""><img id="bg-b" class="backdrop" alt=""></div>
+  <video id="film" playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="长安夜宴：序章影片"></video>
+  <canvas id="film-hold" aria-hidden="true"></canvas>
+  <div id="scroll-world" aria-hidden="true"><div class="scroll-leaf"></div><div class="scroll-roller left"></div><div class="scroll-roller right"></div></div>
+  <div id="atmosphere" aria-hidden="true"></div>
+  <div id="scene-shade" aria-hidden="true"></div>
+  <div id="scene-ui"></div>
+  <p id="film-caption" aria-live="off"></p>
+  <div id="utilities" aria-label="游戏设置">
+   <button id="sound-toggle" class="utility" aria-label="关闭声音" aria-pressed="false" title="关闭声音 · M"><img src="assets/ui/icon-sound-on.svg" alt=""></button>
+   <button id="fullscreen-toggle" class="utility" aria-label="全屏" title="全屏 · F"><img src="assets/ui/icon-fullscreen.svg" alt=""></button>
+   <button id="menu-toggle" class="utility" aria-label="游戏菜单" title="游戏菜单 · Esc"><img src="assets/ui/icon-replay.svg" alt=""></button>
+  </div>
+  <div id="loading" role="status" hidden><span class="loading-line"></span><p>灯火将明，稍候片刻。</p></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="menu" aria-labelledby="menu-title"><div class="menu-content"><h2 id="menu-title">暂歇片刻</h2><p>故事会等你回来。</p><div id="menu-actions"></div><small>点击 / Enter 推进 · M 声音 · F 全屏</small></div></dialog>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+ </main>
+ <noscript>请启用浏览器的 JavaScript，以展开这卷长安声谱。</noscript>
+</body>
+</html>

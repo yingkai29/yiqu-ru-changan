@@ -1,0 +1,30 @@
+@font-face {
+  font-family: ChapterHuiwen;
+  src: url("assets/fonts/ChanganHuiwen.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: ChapterXiangcui;
+  src: url("assets/fonts/ChanganXiangcui.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: ChapterSerif;
+  src: url("chapters/assets/fonts/ChanganSerif.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: ChapterSans;
+  src: url("chapters/assets/fonts/ChanganSans.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+/* Separate families prevent the prologue's smaller subsets from winning font matching. */
+@font-face{font-family:ActHeading;src:url('assets/fonts/ActHeading.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:ActSong;src:url('assets/fonts/ActSong.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:FinaleBrush;src:url('assets/finale/MaShanZheng-Regular.ttf')}
+@font-face{font-family:FinaleSong;src:url('assets/finale/FinaleSong.ttf');font-display:swap}
+@font-face{font-family:FinaleHeading;src:url('assets/finale/FinaleHeading.ttf');font-display:swap}
