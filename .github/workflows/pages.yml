@@ -19,7 +19,7 @@ jobs:
       - name: Stage the verified game release
         env:
           FILE_MANIFEST: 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
-          RELEASE_DIGEST: d4bd26ed3e05dd72c4c1bf578a67173863911b1e95143df5650283d7c186757c
+          RELEASE_DIGEST: 151c0667931b112d755d8305c414769f0d0d07eb71133f198ef51ed9e2b7b683
         run: |
           python3 - <<'PY'
           import base64, gzip, hashlib, os, subprocess
@@ -36,7 +36,7 @@ jobs:
               target = Path('site') / name
               target.parent.mkdir(parents=True, exist_ok=True)
               url = base + quote(name)
-              subprocess.run(['curl', '--fail', '--silent', '--show-error', '--retry', '3', '--max-time', '90', '--output', str(target), url], check=True)
+              subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '3', '--max-time', '90', '--output', str(target), url], check=True)
               return hashlib.sha256(target.read_bytes()).hexdigest()
 
           with ThreadPoolExecutor(max_workers=8) as pool:
