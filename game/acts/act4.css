@@ -1,0 +1,418 @@
+/* ============================================================
+   第四幕 · 山河应和 —— 节奏挑战样式（PC 优先）
+   状态由 .stage[data-stage] 驱动：
+   - intro / brief：居中叙事列（复用 act3.css 的 .left-col）
+   - demo / play / result / finale：音轨 + 乐器垫
+   - collected：收录面板（复用 act3.css）
+   注意：音符位移是玩法本体，prefers-reduced-motion 下仍保留
+   ============================================================ */
+
+/* ---------- 叙事列可见性（intro / brief） ---------- */
+
+.left-col {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade) ease, visibility 0s linear var(--fade);
+}
+
+.stage[data-stage="intro"] .left-col,
+.stage[data-stage="brief"] .left-col {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade) ease;
+}
+
+/* ---------- 节奏挑战区 ---------- */
+
+.round-area {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  bottom: 8%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqw;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade) ease, visibility 0s linear var(--fade);
+}
+
+.stage[data-stage="demo"] .round-area,
+.stage[data-stage="play"] .round-area,
+.stage[data-stage="result"] .round-area,
+.stage[data-stage="finale"] .round-area {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade) ease;
+}
+
+/* 柔和衬底：音轨与乐器垫所在中部压暗 */
+.round-area::before {
+  content: "";
+  position: absolute;
+  inset: -1.5cqw -8cqw;
+  background: radial-gradient(58% 64% at 50% 50%, rgba(11, 9, 8, 0.6) 0%, rgba(11, 9, 8, 0.34) 60%, rgba(11, 9, 8, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.round-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.6cqw;
+  max-width: 90cqw;
+}
+
+.round-name {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.18cqw, 23px);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--heading);
+  text-shadow: 0 2px 12px rgba(11, 9, 8, 0.9);
+  white-space: nowrap;
+}
+
+.hit-tally {
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 0.72cqw, 14px);
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--secondary);
+}
+
+.mini-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 0.7cqw, 14px);
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-decoration: underline dotted rgba(198, 163, 109, 0.7);
+  text-underline-offset: 5px;
+  display: none;
+}
+
+.stage[data-stage="demo"] .mini-link,
+.stage[data-stage="play"] .mini-link { display: inline-block; }
+
+.result-line {
+  display: none;
+  margin: 0;
+  max-width: 60cqw;
+  font-family: var(--font-body);
+  font-size: clamp(13px, 0.94cqw, 18px);
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: var(--paper);
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(11, 9, 8, 0.9);
+}
+
+.stage[data-stage="result"] .result-line { display: block; }
+
+/* ---------- 音轨：三条水平轨，音符向右移动至判定线 ---------- */
+
+.track {
+  --tagw: clamp(84px, 6.2cqw, 122px);   /* 轨道标签列宽，判定线换算用 */
+  position: relative;
+  width: min(1180px, 66cqw);
+  display: flex;
+  flex-direction: column;
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: var(--tagw) 1fr;
+  align-items: center;
+  height: clamp(52px, 4.4cqw, 86px);
+}
+
+.lane {
+  position: relative;
+  height: 100%;
+  border-block: 1px solid rgba(198, 163, 109, 0.16);
+}
+
+.lane-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25em;
+  padding-right: 1.1cqw;
+  text-align: right;
+  white-space: nowrap;
+}
+.lane-tag b {
+  font-family: var(--font-button);
+  font-size: clamp(15px, 1.05cqw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--heading);
+  text-shadow: 0 1px 8px rgba(11, 9, 8, 0.85);
+}
+.lane-tag i {
+  font-style: normal;
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 0.68cqw, 13px);
+  letter-spacing: 0.16em;
+  color: var(--secondary);
+}
+
+/* 判定线：音符抵达即击打。
+   与音符共用同一坐标系：轨道区（不含标签列）的 86% 处 */
+.judge-line {
+  position: absolute;
+  top: -1.6cqw;
+  bottom: -1.6cqw;
+  left: calc(var(--tagw) + (100% - var(--tagw)) * 0.86);
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--gold) 14%, var(--gold) 86%, transparent);
+  box-shadow: 0 0 14px rgba(198, 163, 109, 0.85);
+  pointer-events: none;
+}
+
+.judge-pop {
+  position: absolute;
+  left: calc(var(--tagw) + (100% - var(--tagw)) * 0.86 - 2.2em);
+  top: -4cqw;
+  font-family: var(--font-heading);
+  font-size: clamp(13px, 0.94cqw, 18px);
+  letter-spacing: 0.24em;
+  color: var(--heading);
+  text-shadow: 0 0 12px rgba(233, 203, 148, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+.judge-pop.is-on { animation: judgePop 520ms ease-out forwards; }
+
+@keyframes judgePop {
+  0%   { opacity: 0; transform: translateY(8px); }
+  18%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-12px); }
+}
+
+/* 音符：三色对应三乐器（腰鼓金 / 锣浅金 / 镲赤） */
+.note {
+  position: absolute;
+  left: 4%;
+  top: 50%;
+  width: clamp(36px, 2.9cqw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.15cqw, 22px);
+  line-height: 1;
+  color: #241A10;
+  will-change: transform;
+  transform: translate(0, -50%);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.note[data-lane="0"] { background: #C6A36D; }
+.note[data-lane="1"] { background: #E9CB94; }
+.note[data-lane="2"] { background: #C9703F; }
+
+.note.is-near {
+  box-shadow: 0 0 16px rgba(233, 203, 148, 0.55), 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.note.is-burst { animation: noteBurst 420ms ease-out forwards; }
+
+@keyframes noteBurst {
+  0%   { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--bx, 0px), -50%) scale(1.7); }
+}
+
+.note.is-missed {
+  opacity: 0.22;
+  transition: opacity 320ms ease;
+}
+
+/* ---------- 乐器垫 ---------- */
+
+.pads {
+  display: flex;
+  gap: clamp(18px, 2.5cqw, 48px);
+  margin-top: 0.3cqw;
+}
+
+.drum-pad {
+  position: relative;
+  width: clamp(88px, 6.9cqw, 134px);
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 90ms ease;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.drum-pad:focus-visible { outline: none; }
+.drum-pad:focus-visible .pad-frame.f-foc { opacity: 1; }
+
+.pad-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--hover) ease;
+}
+.pad-frame.f-hov,
+.pad-frame.f-foc { opacity: 0; }
+.drum-pad:hover .pad-frame.f-hov { opacity: 1; }
+
+.pad-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32em;
+  pointer-events: none;
+}
+
+.pad-name {
+  font-family: var(--font-button);
+  font-size: clamp(15px, 1.05cqw, 20px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--heading);
+  text-shadow: 0 1px 10px rgba(11, 9, 8, 0.85);
+}
+
+.pad-ono {
+  font-style: normal;
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 1.32cqw, 26px);
+  line-height: 1;
+  color: var(--paper);
+  text-shadow: 0 1px 12px rgba(11, 9, 8, 0.9);
+}
+
+.pad-key {
+  position: absolute;
+  right: 7%;
+  bottom: 6%;
+  font-family: var(--font-helper);
+  font-size: clamp(10px, 0.6cqw, 12px);
+  color: var(--secondary);
+  border: 1px solid rgba(205, 187, 156, 0.5);
+  border-radius: 3px;
+  padding: 1px 7px;
+  pointer-events: none;
+}
+
+/* 击打反馈：缩放 95% + 高亮框 120ms（B5） */
+.drum-pad.is-hit { transform: scale(0.95); }
+.drum-pad.is-hit .pad-frame.f-foc { opacity: 1; }
+.drum-pad.is-hit .pad-ono { color: var(--gold); }
+
+/* ---------- 结果动作区 ---------- */
+
+.round-actions {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  width: var(--action-width);
+}
+
+.stage[data-stage="result"] .round-actions { display: flex; }
+
+/* ---------- 群鼓齐奏过场 ---------- */
+
+#finale-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(19, 15, 11, 0.55) 0%, rgba(11, 9, 8, 0.85) 78%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--fade) ease, visibility 0s linear var(--fade);
+}
+
+.stage[data-stage="finale"] #finale-layer {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade) ease;
+}
+
+.finale-copy {
+  text-align: center;
+  max-width: 46cqw;
+}
+.finale-copy h2 {
+  margin: 0.5em 0 0.6em;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(26px, 2.4cqw, 46px);
+  letter-spacing: 0.2em;
+  color: var(--heading);
+  text-shadow: 0 2px 22px rgba(11, 9, 8, 0.95);
+  animation: finaleGlow 3.2s ease-in-out infinite;
+}
+.finale-copy p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(13px, 0.94cqw, 18px);
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+}
+
+@keyframes finaleGlow {
+  0%, 100% { text-shadow: 0 2px 22px rgba(11, 9, 8, 0.95); }
+  50%      { text-shadow: 0 0 30px rgba(233, 203, 148, 0.65), 0 2px 22px rgba(11, 9, 8, 0.95); }
+}
+
+/* ============================================================
+   响应式（PC 优先，以下为窄屏降级）
+   ============================================================ */
+
+/* 932×430 横屏档 */
+@media (max-width: 1000px) {
+  .round-area { top: 5%; bottom: 9%; gap: 0.45cqw; }
+  .round-head { gap: 1.2cqw; }
+  .round-name { font-size: clamp(14px, 1.7cqw, 17px); }
+  .hit-tally { font-size: 11px; }
+
+  .track { width: min(96vw, 88cqw); --tagw: 74px; }
+  .track-row { height: 42px; }
+  .note { width: 30px; font-size: 13px; }
+  .judge-line { top: -1cqw; bottom: -1cqw; }
+  .judge-pop { top: -3cqw; font-size: 13px; }
+
+  .pads { gap: 18px; }
+  .drum-pad { width: 80px; }
+  .pad-name { font-size: 14px; }
+  .pad-ono { font-size: 18px; }
+
+  /* 两枚动作按钮横排，节省纵向空间 */
+  .round-actions { flex-direction: row; width: min(88cqw, 640px); gap: 10px; }
+  .round-actions .ribbon-button { flex: 1; }
+  .round-actions .ribbon-label { font-size: 17px; }
+}
+
+/* ---------- 减少动态 ----------
+   音符位移是节奏玩法本体（判定依赖视觉-听觉对齐），予以保留；
+   仅关闭装饰性动画（齐奏辉光、判定浮字缩短）。 */
+@media (prefers-reduced-motion: reduce) {
+  .finale-copy h2 { animation: none; }
+  .judge-pop.is-on { animation-duration: 160ms; }
+}

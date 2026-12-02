@@ -1,0 +1,87 @@
+
+<div id="app">
+  <main class="stage" id="stage" data-stage="boot">
+
+    <img class="backdrop" id="backdrop" src="assets/scenes/act3.png"
+         alt="面馆灶间：木案上摆着面团，灶火正旺，锅中水汽升腾">
+    <img class="scene-veil" src="assets/ui/scene-left-scrim.svg" alt="">
+    <img class="narrative-rail" src="assets/ui/narrative-rail-long.svg" alt="">
+
+    <!-- 居中标题区（s1 亦居中；cards 阶段压缩为顶部一行） -->
+    <div class="left-col">
+      <p class="eyebrow" id="act-eyebrow">一曲入长安</p>
+      <h2 id="act-title">第三幕 · 烟火成拍</h2>
+      <div class="divider" aria-hidden="true"></div>
+      <!-- 承接段：由 Seam.arrive 的结果填充；上游缺失时用回退句 -->
+      <p class="carry" id="carry-line"></p>
+      <p id="task-hint">一碗油泼面，从案板到灶台，声声有序。四段烟火声被打乱了顺序。听一听，将它们重新排列吧。</p>
+      <div class="actions s1-actions" id="s1-actions"></div>
+    </div>
+
+    <!-- 排序区 -->
+    <section class="sort-area" id="sort-area" aria-label="声音排序">
+      <p class="sort-hint" id="sort-hint">听声还原 · 油泼面的制作顺序</p>
+      <div class="sort-grid" id="sort-grid"></div>
+      <p class="sort-sub">下方四个排序槽对应制作流程的先后</p>
+      <div class="actions grid-actions" id="grid-actions"></div>
+    </section>
+
+    <!-- 声谱：底部居中，各阶段通用 -->
+    <div class="marks" id="marks" aria-label="长安声谱进度"></div>
+    <p class="marks-note" id="marks-note" hidden>四幕声音，循声归谱</p>
+    <!-- 收录槽位条（对齐一二幕演示）：做题时常驻，右下 -->
+    <aside class="rack" id="rack" aria-label="本幕收录进度">
+      <div class="rack-heading"><h3 id="rack-group">烟火成拍</h3><span id="rack-count">已收录 0 / 4</span></div>
+      <div class="rack-slots" id="rack-slots"></div>
+    </aside>
+
+        <!-- 通用操作（对齐一二幕演示：从头开始 / 全屏） -->
+    <div class="tool-row" role="group" aria-label="通用操作">
+      <button type="button" class="tool-btn" id="btn-reset-run">暂歇</button>
+      <button type="button" class="tool-btn" id="btn-fullscreen">全屏</button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <button class="utility" id="sound-toggle" type="button" aria-pressed="false" aria-label="静音"></button>
+
+    <!-- 守谱人画外音（E1）：点「开始听声」后呈现，空格 / Enter 推进 -->
+    <div id="narration-layer" aria-hidden="true">
+      <div class="narr-box">
+        <p class="narr-speaker">第三幕 · 烟火成拍<span class="speaker-tag">守谱人</span></p>
+        <p class="narr-line" id="narr-line"></p>
+        <button class="continue-cue" id="narr-next" type="button">
+          点击继续 <img src="assets/ui/continue-cue.svg" alt="">
+          <span class="line-count" id="narr-count">01 / 03</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 收录面板 -->
+    <div id="collected-layer" aria-hidden="true">
+      <div class="collected-inner">
+        <div class="collected-card" data-chapter="3">
+          <img src="assets/ui/sound-card-collected.svg" alt="声卡《烟火成拍》">
+          <div class="collected-copy">
+            <span class="cc-label">声卡 · 第三道主声纹</span>
+            <strong class="cc-title">烟火成拍</strong>
+            <ul class="cc-clips" id="cc-clips"></ul>
+          </div>
+        </div>
+        <div class="collected-text completion-frame" role="status">
+          <img class="completion-mark" src="assets/ui/soundmark-03-activated.svg" alt="烟火成拍声纹已点亮">
+          
+          <h2>烟火成拍声纹已点亮</h2>
+          <p>声音已成功排序，四声烟火悉数归谱。</p>
+          <p class="earned" id="earned-line">扯面拍案 → 下面入锅 → 捞面入碗 → 热油泼辣</p>
+          <p class="cc-note">已收录的声卡可在终章选入乐段。</p>
+          <div class="actions" id="collected-actions"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 转场钩子：第四幕在此接入 -->
+    <div id="transition-layer"></div>
+  </main>
+</div>
+
+<!-- 音频配置外置：课堂版经 http 提供，fetch 不再受 file:// CORS 限制 -->

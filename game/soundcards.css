@@ -1,0 +1,60 @@
+/* Shared sound collection: silk slips resting in a dark archival tray. */
+.rack{padding:10px 12px 12px;background:linear-gradient(180deg,#21170eea,#130d09f2);border:0;border-top:1px solid #b3956266;box-shadow:0 10px 24px #0005}
+.rack .rack-heading{justify-content:space-between;align-items:baseline;margin:0 0 9px;gap:8px}
+.rack .rack-heading :is(h2,h3){font-family:ActHeading,serif;font-size:clamp(14px,1.1cqw,20px);letter-spacing:.15em}
+.rack .rack-heading>span{font-family:ActSong,serif;font-size:clamp(10px,.8cqw,14px);color:#d3bc95;white-space:nowrap}
+.rack :is(.slots,.rack-slots){gap:7px}
+:is(.rack,#folio) :is(.slot,.rack-slot,.folio-slot){position:relative;border:0;border-bottom:1px solid #aa8c5955;background:#110c08a6;min-height:clamp(54px,5.3cqw,88px);padding:7px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;line-height:1.5;color:#bca987;font-family:ActSong,serif;box-shadow:none}
+:is(.rack,#folio) :is(.slot,.rack-slot)::before{content:attr(data-position);font-size:9px;line-height:1;color:#a48a64;letter-spacing:.15em;position:absolute;top:5px;left:6px}
+:is(.rack,#folio) :is(.slot,.rack-slot,.folio-slot)>img{width:clamp(19px,1.8cqw,30px);height:auto;opacity:.45;filter:grayscale(.5)}
+:is(.rack,#folio) :is(.slot,.rack-slot,.folio-slot)>span{font-size:clamp(10px,.8cqw,14px);line-height:1.5;white-space:normal;word-break:keep-all}
+:is(.rack,#folio) :is(.slot,.rack-slot,.folio-slot).owned{color:#493422;background:linear-gradient(140deg,#f2e4c6,#dcc29a);border:0;border-bottom:2px solid #aa8150}
+:is(.rack,#folio) :is(.slot,.rack-slot,.folio-slot).owned::before{color:#8c7151}
+:is(.rack,#folio) :is(.slot,.rack-slot,.folio-slot).owned>img{opacity:.85;filter:brightness(.55) saturate(.7)}
+:is(.rack,#folio) button.owned:hover{background:linear-gradient(140deg,#fff0d1,#e9cfa6);color:#352418}
+:is(.rack,#folio) button:focus-visible{outline:1px solid #f7d49a;outline-offset:3px}
+#folio .folio-slot{min-height:110px;padding:14px 8px;gap:12px}#folio .folio-slot>span{font-size:14px}
+/* Sorting cards retain anonymous titles and their existing drag/keyboard behavior. */
+.stage .sound-card{width:clamp(120px,11cqw,200px);aspect-ratio:180/225;background:linear-gradient(145deg,#f7eacf,#dcc098);border:0;border-bottom:3px solid #927044;color:#402e20;box-shadow:0 9px 18px #08040255;transition:filter .2s,transform .2s}
+.stage .sound-card .card-art{display:none}
+.stage .sound-card::before,.collected-card::before{content:'';position:absolute;inset:8px;border:1px solid #9d7c4c88;pointer-events:none}
+.stage .sound-card::after{content:'';position:absolute;top:12%;left:26%;width:48%;height:42%;background:url('assets/ui/soundmark-03-activated.svg') center/contain no-repeat;filter:brightness(.58) saturate(.6);opacity:.75;pointer-events:none}
+.stage .sound-card .card-copy{left:10%;top:13%;width:80%;height:73%;justify-content:flex-end;gap:12%;overflow:visible}
+.stage .sound-card .card-title{font:400 clamp(17px,1.35cqw,25px)/1.6 ActHeading,serif;color:#48301c;text-shadow:none;letter-spacing:.15em}
+.stage .sound-card .card-desc{font:400 clamp(10px,.72cqw,13px)/1.6 ActSong,serif;color:#745b3c;letter-spacing:.15em}
+.stage .sound-card .card-play{width:20px;right:9%;bottom:7%;filter:brightness(.55)}
+.stage .sound-card:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.stage .sound-card:focus-visible{outline:2px solid #f9db9e;outline-offset:5px}
+.stage .sound-card.is-playing,.stage .sound-card.is-selected{background:linear-gradient(145deg,#fff3d7,#e6c593);outline:2px solid #f5d59d;outline-offset:3px}
+.sort-cell.is-drop{outline:1px dashed #edd3a4;outline-offset:8px;background:none}
+.cell-slot{width:75%;height:25px;aspect-ratio:auto;border-bottom:1px solid #b3986c88}
+.cell-slot>img{display:none}.cell-slot .slot-ord{color:#e9cfa7;font-size:13px}
+/* A collected chapter becomes a single edition of the same silk card. */
+.collected-card{background:linear-gradient(145deg,#f5e7cb,#d8ba90);border-bottom:4px solid #927044;box-shadow:0 12px 24px #08040266;aspect-ratio:180/235}
+.collected-card>img{display:none}.collected-card .collected-copy{left:10%;top:9%;width:80%;height:84%;padding-top:2%}
+.collected-card::after{content:'';position:absolute;left:35%;bottom:10%;width:30%;height:25%;background:var(--card-mark) center/contain no-repeat;opacity:.5;filter:brightness(.65) saturate(.6);pointer-events:none}
+.collected-card[data-chapter="3"]{--card-mark:url('assets/ui/soundmark-03-activated.svg')}
+.collected-card[data-chapter="4"]{--card-mark:url('assets/ui/soundmark-04-activated.svg')}
+.collected-card .cc-label{font:400 clamp(10px,.72cqw,13px)/1.7 ActSong,serif;color:#806242;letter-spacing:.12em}
+.collected-card .cc-title{font:400 clamp(22px,1.9cqw,34px)/1.7 ActHeading,serif;color:#48321f;letter-spacing:.12em;margin-top:.3em}
+.collected-card .cc-clips{margin-top:1em;gap:.5em;color:#62472e;font-family:ActSong,serif;font-size:clamp(12px,.9cqw,16px)}
+.collected-card .cc-clips :is(li.is-lit,.cc-clip){color:#62472e}.collected-card .cc-clip:hover{color:#281b11}
+/* The finale workbench retains its original card styling in finale/finale.css. */
+@media(max-height:700px){.rack{padding:7px 9px 9px}.rack .rack-heading{margin-bottom:6px}:is(.rack,#folio) :is(.slot,.rack-slot){min-height:57px;gap:3px;padding-top:13px}.collected-card .cc-clips{gap:.3em;margin-top:.65em}}
+@media(prefers-reduced-motion:reduce){.stage .sound-card{transition:none}.stage .sound-card:hover{transform:none}.rack .fresh{animation:none}}
+/* The PPT's closing page, adapted to the game's living frame. */
+#finale[data-stage=ending] #f-shade{background:#15100de8}
+.game-ending{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:9vh 8vw 20vh;font-family:ActSong,serif}
+.game-ending .closing-copy{width:100%;max-width:1200px}
+.game-ending h2{font:400 clamp(35px,4.6vw,82px)/1.5 ActHeading,serif;color:#f0d5a5;letter-spacing:.12em}
+.game-ending .closing-copy>p{font:400 clamp(16px,1.8vw,30px)/1.9 ActSong,serif;color:#d2bd9d;letter-spacing:.16em;margin:2vh 0 0}
+.game-ending .ending-marks{display:flex;justify-content:center;align-items:center;gap:clamp(24px,4vw,70px);margin:3.5vh auto}
+.game-ending .ending-marks .mark{position:static;transform:none;width:clamp(64px,6.6vw,115px);height:auto;opacity:.9;filter:brightness(1.45)}
+.game-ending .closing-copy>.final-line{font:400 clamp(25px,2.7vw,48px)/1.7 ActHeading,serif;color:#eacb95;letter-spacing:.14em;margin:1.5vh 0 0}
+.ending-foot{position:absolute;left:5vw;right:5vw;bottom:3vh;color:#cdbb9c}
+.ending-foot>p{font-size:13px;letter-spacing:.18em;line-height:1.8;margin-bottom:12px}
+.ending-foot>div{display:flex;align-items:center;justify-content:center;gap:26px}
+.ending-foot .text-btn{font:400 13px/1.7 ActSong,serif;color:#dac5a4;min-height:44px}
+.ending-foot .f-ribbon{width:300px;margin:0}
+@media(max-height:650px){.game-ending{padding-top:8vh;padding-bottom:24vh}.game-ending h2{font-size:43px}.game-ending .closing-copy>p{font-size:17px;margin-top:1vh}.game-ending .ending-marks{margin:1vh auto}.game-ending .ending-marks .mark{width:68px}.game-ending .closing-copy>.final-line{font-size:28px;margin-top:0}.ending-foot>p{margin-bottom:4px}}
+@media(max-width:760px){.game-ending{padding-inline:5vw}.game-ending h2{font-size:30px}.game-ending .closing-copy>.final-line{font-size:24px}.ending-foot>div{gap:10px;flex-wrap:wrap}.ending-foot .f-ribbon{width:250px}}

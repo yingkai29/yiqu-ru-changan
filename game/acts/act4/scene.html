@@ -1,0 +1,122 @@
+
+<div id="app">
+  <main class="stage" id="stage" data-stage="boot">
+
+    <img class="backdrop" id="backdrop" src="assets/scenes/act4-sunset.jpg"
+         alt="陕北黄土高原：夕阳落在沟壑之间，老人与孩子面向远处腰鼓队，身旁立着一面腰鼓">
+    <img class="scene-veil" src="assets/ui/scene-left-scrim.svg" alt="">
+    <img class="narrative-rail" src="assets/ui/narrative-rail-long.svg" alt="">
+
+    <!-- 居中叙事列：intro 开场 / brief 每轮任务提示（两用） -->
+    <div class="left-col">
+      <p class="eyebrow" id="act-eyebrow">一曲入长安</p>
+      <h2 id="act-title">第四幕 · 山河应和</h2>
+      <div class="divider" aria-hidden="true"></div>
+      <p id="task-hint">黄土高原上，安塞腰鼓正敲得热烈。听鼓声、辨节奏，跟着鼓队一同奏响山河！</p>
+      <div class="actions s1-actions" id="s1-actions"></div>
+    </div>
+
+    <!-- 节奏挑战区：demo / play / result / finale -->
+    <section class="round-area" id="round-area" aria-label="节奏挑战">
+      <header class="round-head">
+        <span class="round-name" id="round-name">第一轮 · 初试鼓点</span>
+        <span class="hit-tally" id="hit-tally" aria-live="polite"></span>
+        <button class="mini-link" id="replay-demo" type="button">重听示范</button>
+      </header>
+
+      <p class="result-line" id="result-line"></p>
+
+      <div class="track" id="track">
+        <div class="track-row" data-lane="0">
+          <span class="lane-tag"><b>腰鼓</b><i>咚 · J</i></span>
+          <div class="lane" id="lane-0"></div>
+        </div>
+        <div class="track-row" data-lane="1">
+          <span class="lane-tag"><b>锣</b><i>当 · K</i></span>
+          <div class="lane" id="lane-1"></div>
+        </div>
+        <div class="track-row" data-lane="2">
+          <span class="lane-tag"><b>镲</b><i>锵 · L</i></span>
+          <div class="lane" id="lane-2"></div>
+        </div>
+        <div class="judge-line" aria-hidden="true"></div>
+        <div class="judge-pop" id="judge-pop" aria-hidden="true"></div>
+      </div>
+
+      <div class="pads" id="pads"></div>
+
+      <div class="actions round-actions" id="round-actions"></div>
+    </section>
+
+    <!-- 声谱：右上横排（对齐一二幕演示），可点开长安声谱 -->
+    <div class="marks" id="marks" aria-label="长安声谱进度"></div>
+    <p class="marks-note" id="marks-note" hidden>四幕声音，循声归谱</p>
+    <!-- 收录槽位条（对齐一二幕演示）：做题时常驻，右下 -->
+    <aside class="rack" id="rack" aria-label="本幕收录进度">
+      <div class="rack-heading"><h3 id="rack-group">山河应和</h3><span id="rack-count">已收录 0 / 4</span></div>
+      <div class="rack-slots" id="rack-slots"></div>
+    </aside>
+
+        <!-- 通用操作（对齐一二幕演示：从头开始 / 全屏） -->
+    <div class="tool-row" role="group" aria-label="通用操作">
+      <button type="button" class="tool-btn" id="btn-reset-run">暂歇</button>
+      <button type="button" class="tool-btn" id="btn-fullscreen">全屏</button>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <button class="utility" id="sound-toggle" type="button" aria-pressed="false" aria-label="静音"></button>
+
+    <!-- 群鼓齐奏过场（finale） -->
+    <div id="finale-layer" aria-hidden="true">
+      <div class="finale-copy">
+        <p class="eyebrow">群鼓齐鸣</p>
+        <h2>山河应和</h2>
+        <p id="finale-line">鼓声由独奏走向齐奏，锣镲与群鼓相互应和，响彻山河……</p>
+      </div>
+    </div>
+
+    <!-- 守谱人画外音（E2）：点「加入鼓队」后呈现 -->
+    <div id="narration-layer" aria-hidden="true">
+      <div class="narr-box">
+        <p class="narr-speaker">第四幕 · 山河应和<span class="speaker-tag">守谱人</span></p>
+        <p class="narr-line" id="narr-line"></p>
+        <button class="continue-cue" id="narr-next" type="button">
+          点击继续 <img src="assets/ui/continue-cue.svg" alt="">
+          <span class="line-count" id="narr-count">01 / 02</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 收录面板 -->
+    <div id="collected-layer" aria-hidden="true">
+      <div class="collected-inner">
+        <div class="collected-card" data-chapter="4">
+          <img src="assets/ui/sound-card-collected.svg" alt="声卡《山河应和》">
+          <div class="collected-copy">
+            <span class="cc-label">声卡 · 第四道主声纹</span>
+            <strong class="cc-title">山河应和</strong>
+            <ul class="cc-clips" id="cc-clips">
+              <li>腰鼓 · 咚</li>
+              <li>锣 · 当</li>
+              <li>镲 · 锵</li>
+              <li>群鼓齐奏 · 齐</li>
+            </ul>
+          </div>
+        </div>
+        <div class="collected-text completion-frame" role="status">
+          <img class="completion-mark" src="assets/ui/soundmark-04-activated.svg" alt="山河应和声纹已点亮">
+          
+          <h2>山河应和声纹已点亮</h2>
+          <p>三轮跟奏完成，群鼓齐鸣，山河应声。</p>
+          <p class="earned" id="earned-line">鼓点渐聚，山河应声。</p>
+          <p class="cc-note">已收录的声卡可在终章选入乐段。</p>
+          <div class="actions" id="collected-actions"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="transition-layer"></div>
+  </main>
+</div>
+
+<!-- 音频配置外置：与第三幕共用同一份 assets/act-audio/audio.json -->

@@ -1,0 +1,66 @@
+{
+  "source": "Original procedural sound design; generated locally, no external audio samples.",
+  "sampleRate": 44100,
+  "sounds": {
+    "click": {
+      "duration": 1.05,
+      "peakDbFS": -16.1,
+      "rmsDbFS": -32.2,
+      "channels": 2
+    },
+    "advance": {
+      "duration": 1.05,
+      "peakDbFS": -16.3,
+      "rmsDbFS": -31.6,
+      "channels": 2
+    },
+    "hover": {
+      "duration": 1.05,
+      "peakDbFS": -21.9,
+      "rmsDbFS": -38.0,
+      "channels": 2
+    },
+    "reveal": {
+      "duration": 1.05,
+      "peakDbFS": -18.4,
+      "rmsDbFS": -34.5,
+      "channels": 2
+    },
+    "choice": {
+      "duration": 2.0,
+      "peakDbFS": -15.2,
+      "rmsDbFS": -28.6,
+      "channels": 2
+    },
+    "unroll": {
+      "duration": 3.1,
+      "peakDbFS": -18.6,
+      "rmsDbFS": -34.4,
+      "channels": 2
+    },
+    "bell": {
+      "duration": 8.9,
+      "peakDbFS": -6.4,
+      "rmsDbFS": -22.8,
+      "channels": 2
+    },
+    "passage": {
+      "duration": 3.8,
+      "peakDbFS": -19.2,
+      "rmsDbFS": -34.9,
+      "channels": 2
+    },
+    "chapter": {
+      "duration": 4.4,
+      "peakDbFS": -18.3,
+      "rmsDbFS": -30.3,
+      "channels": 2
+    },
+    "room": {
+      "duration": 18.0,
+      "peakDbFS": -35.3,
+      "rmsDbFS": -48.8,
+      "channels": 2
+    }
+  }
+}

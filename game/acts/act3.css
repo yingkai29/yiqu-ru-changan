@@ -1,0 +1,934 @@
+/* ============================================================
+   第三幕专属样式（PC 优先 · 居中布局版）
+   状态一律由 .stage[data-stage] 驱动，业务脚本不改内联样式
+   布局原则：
+   - s1：标题 + 文案 + 按钮水平垂直居中
+   - cards/judging/replay：标题压缩为顶部居中条，四声卡居中
+   - collected：收录面板居中（左声卡 + 右文案）
+   ============================================================ */
+
+/* ---------- 居中叙事列（默认 = boot/s1） ---------- */
+
+/* 居中布局不再使用左侧叙事竖轴与左列布局 */
+.narrative-rail { display: none; }
+.scene-veil { opacity: 0.7; }
+
+.left-col {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 46cqw);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35cqw;
+  text-align: center;
+}
+
+.left-col h2 {
+  font-size: clamp(24px, 2.1cqw, 40px);
+  letter-spacing: 0.16em;
+  text-shadow: 0 2px 18px rgba(11, 9, 8, 0.85);
+}
+
+.left-col p {
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 0.72cqw, 14px);
+  font-weight: 400;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;   /* 抵消最后一个字的字距，保持视觉居中 */
+  color: var(--gold);
+}
+
+.divider {
+  position: relative;
+  width: 190px;
+  height: 1px;
+  margin: 0.2cqw 0 0;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 45%, var(--gold) 55%, transparent 100%);
+  opacity: 0.75;
+}
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(198, 163, 109, 0.8);
+}
+
+/* ---------- 承接段（幕间接缝文案，来自 Seam handoff） ---------- */
+
+.carry {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(13px, 0.94cqw, 18px);
+  line-height: 1.85;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 0 1px 10px rgba(11, 9, 8, 0.85);
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+.s1-actions {
+  width: var(--action-width);
+  margin-top: 1.1cqw;
+}
+
+/* ---------- cards 阶段：标题压缩为顶部居中条 ---------- */
+
+.stage[data-stage="cards"] .left-col,
+.stage[data-stage="judging"] .left-col,
+.stage[data-stage="replay"] .left-col {
+  left: 0;
+  right: 0;
+  top: 6.5%;
+  transform: none;
+  width: 100%;
+  gap: 0.4cqw;
+}
+
+.stage[data-stage="cards"] .left-col h2,
+.stage[data-stage="judging"] .left-col h2,
+.stage[data-stage="replay"] .left-col h2 {
+  font-size: clamp(18px, 1.32cqw, 26px);
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 12px rgba(11, 9, 8, 0.9);
+}
+
+.stage[data-stage="cards"] .left-col p,
+.stage[data-stage="judging"] .left-col p,
+.stage[data-stage="replay"] .left-col p {
+  font-size: clamp(12px, 0.83cqw, 16px);
+  line-height: 1.7;
+  color: var(--secondary);
+}
+
+.stage[data-stage="cards"] .eyebrow,
+.stage[data-stage="judging"] .eyebrow,
+.stage[data-stage="replay"] .eyebrow,
+.stage[data-stage="cards"] .divider,
+.stage[data-stage="judging"] .divider,
+.stage[data-stage="replay"] .divider,
+.stage[data-stage="cards"] .carry,
+.stage[data-stage="judging"] .carry,
+.stage[data-stage="replay"] .carry { display: none; }
+
+/* narr：画外音独占舞台，s1 文案与按钮整体退场（修复文字叠印） */
+.stage[data-stage="narr"] .left-col,
+.stage[data-stage="narr"] .eyebrow,
+.stage[data-stage="narr"] .divider,
+.stage[data-stage="narr"] .carry,
+.stage[data-stage="narr"] .s1-actions { display: none; }
+
+.stage[data-stage="cards"] .s1-actions,
+.stage[data-stage="judging"] .s1-actions,
+.stage[data-stage="replay"] .s1-actions,
+.stage[data-stage="collected"] .s1-actions { display: none; }
+
+.stage[data-stage="collected"] .left-col { display: none; }
+
+/* ---------- 排序区：四声卡居中 ---------- */
+
+.sort-area {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1cqw;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--fade) ease, visibility 0s linear var(--fade);
+}
+
+.stage[data-stage="cards"] .sort-area,
+.stage[data-stage="judging"] .sort-area,
+.stage[data-stage="replay"] .sort-area {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--fade) ease;
+}
+
+/* 柔和衬底：中央径向暗部，衬托卡面与提示 */
+.sort-area::before {
+  content: "";
+  position: absolute;
+  inset: -2cqw -9cqw -1.4cqw;
+  background: radial-gradient(58% 62% at 50% 50%, rgba(11, 9, 8, 0.55) 0%, rgba(11, 9, 8, 0.30) 60%, rgba(11, 9, 8, 0) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sort-hint {
+  margin: 0;
+  font-family: var(--font-helper);
+  font-size: clamp(12px, 0.78cqw, 15px);
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: var(--paper);
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(11, 9, 8, 0.9);
+}
+
+.sort-sub {
+  margin: 0;
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 0.68cqw, 13px);
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: var(--secondary);
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(11, 9, 8, 0.9);
+}
+
+.sort-grid {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: center;
+  gap: 1.2cqw 1.9cqw;
+  align-items: start;
+}
+
+.sort-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 6px;
+  border-radius: 4px;
+  transition: background var(--hover) ease;
+}
+
+.sort-cell.is-drop {
+  background: rgba(232, 207, 165, 0.10);
+}
+
+/* ---------- 声卡（卡面仅代号 + 试听提示，不剧透声音内容） ---------- */
+
+.sound-card {
+  position: relative;
+  width: clamp(100px, 10.4cqw, 200px);
+  aspect-ratio: 180 / 210;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform var(--hover) ease;
+}
+
+.sound-card:hover { transform: translateY(-3px); }
+
+.sound-card:focus-visible { outline: none; }
+.sound-card:focus-visible .card-art { filter: drop-shadow(0 0 6px rgba(233, 203, 148, 0.9)); }
+
+.card-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* contentBox [24,24,132,162] / 180×210 */
+.card-copy {
+  position: absolute;
+  left: 13.333%;
+  top: 11.43%;
+  width: 73.333%;
+  height: 77.14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+  text-align: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 卡面代号：声卡1–4（与排序槽的「一二三四」区分） */
+.card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(14px, 1.12cqw, 21px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: var(--heading);
+  text-shadow: 0 1px 10px rgba(11, 9, 8, 0.7);
+  white-space: nowrap;
+}
+
+.card-desc {
+  font-family: var(--font-helper);
+  font-size: clamp(10px, 0.62cqw, 12px);
+  line-height: 1;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--secondary);
+}
+
+.card-play {
+  position: absolute;
+  right: 7%;
+  bottom: 5%;
+  width: 17.8%;
+  height: auto;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.sound-card.is-selected .card-art {
+  filter: drop-shadow(0 0 7px rgba(232, 207, 165, 0.95));
+}
+.sound-card.is-dragging {
+  opacity: 0.35;
+  transform: none;
+}
+.sound-card.is-playing .card-play {
+  animation: playPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes playPulse {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.35; }
+}
+
+/* 拖拽跟随影子 */
+.drag-ghost {
+  position: fixed;
+  margin: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
+  transform: translate3d(0, 0, 0) scale(1.04);
+  will-change: transform;
+}
+
+/* ---------- 排序槽 ---------- */
+
+.cell-slot {
+  position: relative;
+  width: clamp(34px, 2.92cqw, 56px);
+  aspect-ratio: 56 / 62;
+  flex: none;
+}
+
+.cell-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.slot-ord {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: clamp(11px, 0.78cqw, 15px);
+  color: var(--secondary);
+  letter-spacing: 0;
+}
+
+/* ---------- 声谱：右上横排（对齐第一二幕演示） ---------- */
+
+.marks {
+  position: absolute;
+  top: 4.2%;
+  right: 5%;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.mark {
+  width: clamp(34px, 3.6cqw, 69px);
+  aspect-ratio: 100 / 108;
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.mark:hover img,
+.mark:focus-visible img {
+  filter: brightness(1.12);
+}
+.mark:focus-visible {
+  outline: 1px solid #573b20;
+  outline-offset: 6px;
+}
+.mark img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* 未实装幕（第一、二幕）：dormant 底板再弱化，表示「待补」而非「已收」 */
+.mark.is-pending img {
+  opacity: 0.38;
+  filter: saturate(0.5) brightness(0.9);
+}
+.mark.is-pending {
+  cursor: help;
+}
+
+/* 声谱脚注：仅存在「待补」声纹时显示，挂在右上声纹排下方 */
+.marks-note {
+  position: absolute;
+  right: 5%;
+  top: 13.5%;
+  z-index: 3;
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-helper);
+  font-size: clamp(10px, 0.62cqw, 12px);
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: var(--secondary);
+  opacity: 0.72;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mark.is-current img {
+  animation: markBreath 3.6s ease-in-out infinite;
+}
+@keyframes markBreath {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+/* ---------- 提交动作区 ---------- */
+
+.grid-actions {
+  margin-top: 1cqw;
+  width: var(--action-width);
+  align-self: center;
+  transition: opacity var(--hover) ease;
+}
+
+.stage[data-stage="replay"] .grid-actions,
+.stage[data-stage="judging"] .grid-actions {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ---------- 轻提示（压到顶部标题条与卡区之间） ---------- */
+
+.toast {
+  top: 19.5%;
+  max-width: 60cqw;
+}
+
+/* ---------- 收录面板（PC 居中） ---------- */
+
+#collected-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(19, 15, 11, 0.72) 0%, rgba(11, 9, 8, 0.95) 78%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--fade) ease, visibility 0s linear var(--fade);
+}
+
+.stage[data-stage="collected"] #collected-layer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--fade) ease;
+}
+
+.collected-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5.5cqw;
+  max-width: 84cqw;
+  padding: 0 6cqw;
+}
+
+.collected-card {
+  position: relative;
+  width: clamp(220px, 15cqw, 300px);
+  aspect-ratio: 180 / 210;
+  flex: none;
+  transform: scale(0.94);
+  transition: transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.stage[data-stage="collected"] .collected-card { transform: scale(1); }
+
+.collected-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.collected-copy {
+  position: absolute;
+  left: 13.333%;
+  top: 11.43%;
+  width: 73.333%;
+  height: 77.14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 0.55em;
+}
+
+.cc-label {
+  font-family: var(--font-helper);
+  font-size: clamp(10px, 0.68cqw, 13px);
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+  color: var(--secondary);
+}
+
+.cc-title {
+  margin-top: 0.6em;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 1.5cqw, 29px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: var(--heading);
+}
+
+.cc-clips {
+  margin: 1.3em 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  font-family: var(--font-helper);
+  font-size: clamp(12px, 0.82cqw, 16px);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  opacity: 0.92;
+}
+.cc-clips li.is-lit,
+.cc-clips li.is-lit .cc-clip { color: var(--heading); }
+
+/* 回听按钮（对齐一二幕演示 folio 的试听） */
+.cc-clip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  min-height: 24px;
+}
+.cc-clip::before {
+  content: "";
+  width: 0.62em;
+  height: 0.62em;
+  border-style: solid;
+  border-color: transparent transparent transparent currentColor;
+  border-width: 0.34em 0 0.34em 0.55em;
+  opacity: 0.75;
+}
+.cc-clip:hover, .cc-clip:focus-visible { color: var(--heading); outline: none; }
+.cc-clip:hover::before, .cc-clip:focus-visible::before { opacity: 1; }
+
+.collected-text {
+  max-width: 37cqw;
+  text-align: left;
+}
+.collected-text .eyebrow { text-indent: 0.55em; }
+.collected-text h2 {
+  margin: 0.5em 0 0.7em;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(22px, 1.7cqw, 33px);
+  letter-spacing: 0.18em;
+  color: var(--heading);
+}
+.collected-text p {
+  margin: 0 0 0.8em;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.042cqw, 20px);
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+  color: var(--paper);
+}
+.collected-text .earned {
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 0.73cqw, 14px);
+  line-height: 1.9;
+  color: var(--secondary);
+  margin-bottom: 1.6em;
+}
+.collected-text .actions { width: var(--action-width); }
+
+/* 转场钩子层 */
+#transition-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #0B0908;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fade) ease;
+}
+#transition-layer.is-on { opacity: 1; }
+
+/* ============================================================
+   响应式（PC 优先，以下为窄屏降级）
+   ============================================================ */
+
+/* 932×430 横屏档 */
+@media (max-width: 1000px) {
+  .left-col {
+    top: 45%;
+    width: min(560px, 82cqw);
+    gap: 1.1cqw;
+  }
+  .left-col h2 { font-size: clamp(20px, 2.3cqw, 26px); }
+  .left-col p { font-size: clamp(13px, 1.4cqw, 16px); line-height: 1.75; }
+  .divider { width: 150px; }
+
+  .stage[data-stage="cards"] .left-col,
+  .stage[data-stage="judging"] .left-col,
+  .stage[data-stage="replay"] .left-col {
+    top: 5.5%;
+    gap: 0.3cqw;
+  }
+  .stage[data-stage="cards"] .left-col h2,
+  .stage[data-stage="judging"] .left-col h2,
+  .stage[data-stage="replay"] .left-col h2 { font-size: clamp(16px, 1.8cqw, 19px); }
+  .stage[data-stage="cards"] .left-col p,
+  .stage[data-stage="judging"] .left-col p,
+  .stage[data-stage="replay"] .left-col p { font-size: 12px; }
+
+  .sort-area { top: 52%; gap: 0.55cqw; }
+  .sort-sub { display: none; }
+  .sort-hint { font-size: 11px; }
+
+  .sort-grid {
+    grid-template-columns: repeat(2, auto);
+    gap: 0.9cqw 2.6cqw;
+  }
+  .sound-card { width: 88px; }
+  .card-title { font-size: 15px; }
+  .card-desc { font-size: 9px; }
+  .card-play { width: 22%; }
+
+  .cell-slot { width: 28px; }
+  .slot-ord { font-size: 11px; }
+
+  .grid-actions { width: var(--action-width); margin-top: 0.2cqw; }
+
+  .marks { top: 3.4%; gap: 4px; }
+  .mark { width: 40px; }
+  .marks-note { top: 10.5%; }
+
+  .toast { top: 15%; }
+
+  .collected-inner { gap: 3cqw; padding: 0 5cqw; }
+  .collected-card { width: 192px; }
+  .collected-text { max-width: 52cqw; }
+}
+
+/* ---------- 减少动态 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .collected-card { transform: none !important; }
+  /* Drag position conveys interaction, so it remains enabled in reduced motion. */
+}
+
+/* ---------- 守谱人画外音（E1） ---------- */
+
+#narration-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 45%, rgba(19, 15, 11, 0.66) 0%, rgba(11, 9, 8, 0.92) 78%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--fade) ease, visibility 0s linear var(--fade);
+}
+
+.stage[data-stage="narr"] #narration-layer {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity var(--fade) ease;
+}
+
+.narr-box {
+  max-width: min(660px, 54cqw);
+  text-align: center;
+}
+
+.narr-speaker {
+  margin: 0 0 1.6cqw;
+  font-family: var(--font-heading);
+  font-size: clamp(13px, 0.9cqw, 17px);
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: var(--secondary);
+}
+
+.narr-line {
+  margin: 0;
+  min-height: 3.6em;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.15cqw, 22px);
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+  text-wrap: pretty;
+}
+.narr-line.is-typing::after {
+  content: "▍";
+  color: var(--gold);
+  animation: narrCaret 900ms steps(1) infinite;
+}
+@keyframes narrCaret { 50% { opacity: 0; } }
+
+.continue-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  margin-top: 2cqw;
+  padding: 6px 10px;
+  font-family: var(--font-helper);
+  font-size: clamp(12px, 0.78cqw, 15px);
+  letter-spacing: 0.22em;
+  color: var(--secondary);
+  transition: color var(--hover) ease;
+}
+.continue-cue img { width: 22px; height: 12px; }
+.continue-cue .line-count { font-size: 0.85em; letter-spacing: 0.18em; color: var(--gold); }
+.continue-cue:hover, .continue-cue:focus-visible { color: var(--paper); outline: none; }
+
+/* ---------- 长安声谱 folio 弹窗（对齐一二幕演示） ---------- */
+
+dialog#folio {
+  width: min(92%, 640px);
+  max-height: 85%;
+  overflow: auto;
+  padding: clamp(16px, 3cqw, 42px);
+  border: 1px solid var(--gold);
+  background: #201812f7;
+  color: var(--paper);
+  box-shadow: 0 16px 60px #0009;
+}
+dialog#folio::backdrop { background: #120c08bc; }
+
+.folio-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  border: 1px solid #d7b67765;
+  background: #1d150fb8;
+  color: var(--heading);
+  padding: 0.25em 0.85em;
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 1.03cqw, 19px);
+  cursor: pointer;
+}
+.folio-close:hover { background: #413020; }
+
+.folio-eyebrow {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 1.05cqw, 19px);
+  letter-spacing: 0.22em;
+}
+dialog#folio h2 {
+  margin: 0.3em 0 0;
+  color: var(--heading);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(21px, 2.45cqw, 46px);
+  letter-spacing: 0.08em;
+}
+.folio-act {
+  margin: 0.5em 0 0;
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 1cqw, 18px);
+  color: var(--secondary);
+}
+
+.folio-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 1em;
+}
+.folio-slot {
+  min-height: clamp(42px, 4.8cqw, 88px);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  padding: 3px;
+  text-align: center;
+  border: 1px solid #d4b17a4e;
+  background: #19120dc9;
+  color: var(--secondary);
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 0.92cqw, 17px);
+  line-height: 1.22;
+}
+.folio-slot img { width: clamp(17px, 2cqw, 38px); }
+.folio-slot.owned {
+  background: #332317ed;
+  border-color: var(--gold);
+  color: var(--heading);
+}
+button.folio-slot { cursor: pointer; font: inherit; }
+button.folio-slot:hover { background: #574025; }
+
+.folio-whisper {
+  margin: 0.85em 0 0;
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 1.05cqw, 19px);
+  color: var(--secondary);
+}
+
+/* ---------- 收录槽位条 rack（做题时常驻，右下） ---------- */
+
+.rack {
+  position: absolute;
+  right: 5%;
+  bottom: 6%;
+  width: 32%;
+  z-index: 4;
+}
+.rack-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+  color: var(--heading);
+  margin-bottom: 0.35em;
+}
+.rack-heading h3 {
+  margin: 0;
+  font: 400 clamp(13px, 1.25cqw, 24px)/1.3 var(--font-heading);
+  letter-spacing: 0.12em;
+}
+.rack-heading span {
+  color: var(--secondary);
+  font-family: var(--font-helper);
+  font-size: clamp(11px, 1cqw, 18px);
+}
+.rack-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.rack-slot {
+  min-height: clamp(36px, 3.6cqw, 68px);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  padding: 3px;
+  text-align: center;
+  border: 1px solid #d4b17a4e;
+  background: #19120dc9;
+  color: var(--secondary);
+  font-family: var(--font-helper);
+  font-size: clamp(10px, 0.8cqw, 15px);
+  line-height: 1.2;
+}
+.rack-slot img { width: clamp(15px, 1.7cqw, 32px); }
+.rack-slot.owned {
+  background: #332317ed;
+  border-color: var(--gold);
+  color: var(--heading);
+}
+.rack-slot.fresh { animation: markPulse 0.7s ease both; }
+@keyframes markPulse {
+  50% { box-shadow: 0 0 17px #f1c678ab; }
+}
+
+/* 阶段显隐：intro/narr/collected 收起，做题时常驻 */
+.rack { opacity: 1; transition: opacity var(--fade) ease; }
+.stage[data-stage="boot"] .rack,
+.stage[data-stage="intro"] .rack,
+.stage[data-stage="narr"] .rack,
+.stage[data-stage="collected"] .rack { opacity: 0; pointer-events: none; }
+
+/* 收录页脚注（对齐一二幕演示 folio 提示） */
+.cc-note {
+  margin: 0.9em 0 0;
+  font-family: var(--font-helper);
+  font-size: clamp(10px, 0.68cqw, 13px);
+  letter-spacing: 0.14em;
+  color: var(--secondary);
+  opacity: 0.8;
+}
+
+/* 收录页次级操作：重新排一次 / 再奏一次 */
+.text-action {
+  border: 0;
+  background: none;
+  min-height: 30px;
+  padding: 6px 10px;
+  font-family: var(--font-body);
+  font-size: clamp(11px, 0.76cqw, 15px);
+  letter-spacing: 0.1em;
+  color: var(--secondary);
+  cursor: pointer;
+  text-underline-offset: 5px;
+}
+.text-action:hover, .text-action:focus-visible {
+  color: var(--paper);
+  text-decoration: underline;
+  outline: none;
+}

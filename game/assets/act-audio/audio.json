@@ -1,0 +1,215 @@
+{
+  "version": "1.0-local-recordings",
+  "sounds": {
+    "clap-dough": {
+      "id": "clap-dough",
+      "cardId": "kitchen-pat",
+      "src": "assets/act-audio/3.1_扯面拍案.mp3",
+      "type": "file",
+      "sourceKind": "user-provided",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        6.60896875
+      ],
+      "mixRange": [
+        0,
+        2.8
+      ],
+      "sources": [
+        {
+          "title": "1-扯面拍案.mp3",
+          "author": "用户提供素材",
+          "license": "沿用用户提供素材的授权；未假定为CC0或CC BY"
+        }
+      ],
+      "sha256": "75cc9b74d0e92004913aeced1b187132dccb4d0b42dca869ea6049a1a11e4411",
+      "duration": 6.60896875
+    },
+    "boil-water": {
+      "id": "boil-water",
+      "cardId": "kitchen-boil",
+      "src": "assets/act-audio/3.2_下面入锅.mp3",
+      "type": "file",
+      "sourceKind": "user-provided",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        6.00815625
+      ],
+      "mixRange": [
+        0,
+        2.8
+      ],
+      "sources": [
+        {
+          "title": "2-下面入锅.mp3",
+          "author": "用户提供素材",
+          "license": "沿用用户提供素材的授权；未假定为CC0或CC BY"
+        }
+      ],
+      "sha256": "77c5950340b60f9cc10596df407a28b91cae4ec2ebd2ef1fa3b24f18f7ef14a4",
+      "duration": 6.00815625
+    },
+    "ladle-bowl": {
+      "id": "ladle-bowl",
+      "cardId": "kitchen-bowl",
+      "src": "assets/act-audio/3.3_捞面入碗.mp3",
+      "type": "file",
+      "sourceKind": "user-provided",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        5.27671875
+      ],
+      "mixRange": [
+        0,
+        2.8
+      ],
+      "sources": [
+        {
+          "title": "3-捞面入碗.mp3",
+          "author": "用户提供素材",
+          "license": "沿用用户提供素材的授权；未假定为CC0或CC BY"
+        }
+      ],
+      "sha256": "41a88492194b4fcde30546bd2c2465d6466c59f6bd34227ca20e302f26dc32b3",
+      "duration": 5.27671875
+    },
+    "hot-oil": {
+      "id": "hot-oil",
+      "cardId": "kitchen-oil",
+      "src": "assets/act-audio/3.4_热油泼辣.mp3",
+      "type": "file",
+      "sourceKind": "user-provided",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        5.98203125
+      ],
+      "mixRange": [
+        0,
+        2.8
+      ],
+      "sources": [
+        {
+          "title": "4-热油泼辣.mp3",
+          "author": "用户提供素材",
+          "license": "沿用用户提供素材的授权；未假定为CC0或CC BY"
+        }
+      ],
+      "sha256": "9af4827d0ec257b2fada6362f2ee9955e3defe5847971c2c4d51f9e9e0d36099",
+      "duration": 5.98203125
+    },
+    "drum-dong": {
+      "id": "drum-dong",
+      "cardId": "mountain-drum",
+      "src": "assets/act-audio/4.1_腰鼓单击.wav",
+      "type": "file",
+      "sourceKind": "recording-edit",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        0.78
+      ],
+      "mixRange": [
+        0,
+        0.78
+      ],
+      "sources": [
+        {
+          "author": "klemmy",
+          "title": "123-Taiko-Open.wav",
+          "url": "https://freesound.org/people/klemmy/sounds/203344/",
+          "license": "CC BY 3.0",
+          "kind": "Taiko 乐器采样；经过剪辑调音适配腰鼓角色，非安塞腰鼓实地录音"
+        }
+      ]
+    },
+    "gong-dang": {
+      "id": "gong-dang",
+      "cardId": "mountain-gong",
+      "src": "assets/act-audio/4.2_锣声.wav",
+      "type": "file",
+      "sourceKind": "recording-edit",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        1.5
+      ],
+      "mixRange": [
+        0,
+        1.5
+      ],
+      "sources": [
+        {
+          "author": "Joseph SARDIN",
+          "title": "Gong, strong #1",
+          "url": "https://bigsoundbank.com/gong-fort-1-s1483.html",
+          "download": "https://sfxjar.com/audio/1483.mp3",
+          "license": "CC0"
+        }
+      ]
+    },
+    "cymbal-qiang": {
+      "id": "cymbal-qiang",
+      "cardId": "mountain-cymbal",
+      "src": "assets/act-audio/4.3_镲声.wav",
+      "type": "file",
+      "sourceKind": "recording-edit",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        1.3
+      ],
+      "mixRange": [
+        0,
+        1.3
+      ],
+      "sources": [
+        {
+          "author": "ceich93",
+          "title": "CymbalHit9.wav",
+          "url": "https://freesound.org/people/ceich93/sounds/315630/",
+          "license": "CC0"
+        }
+      ]
+    },
+    "ansai-finale": {
+      "id": "ansai-finale",
+      "cardId": "mountain-ensemble",
+      "src": "assets/act-audio/4.4_群鼓齐奏.wav",
+      "type": "file",
+      "sourceKind": "licensed-music-excerpt",
+      "placeholder": false,
+      "gain": 1,
+      "previewRange": [
+        0,
+        5
+      ],
+      "mixRange": [
+        0,
+        2.8
+      ],
+      "sources": [
+        {
+          "title": "Mountain Emperor",
+          "author": "Kevin MacLeod",
+          "url": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700012",
+          "license": "CC BY 4.0",
+          "kind": "成品鼓乐节选，非安塞腰鼓实地录音",
+          "changes": "32–37 seconds; 5-second excerpt, gain normalization, 8ms fade-in and 250ms fade-out"
+        }
+      ],
+      "duration": 5,
+      "sha256": "2e5a6807fd03efb369da6ac2dc9481ee647e6b4f8f1c71eb5e6a9e0b6f388f4e"
+    }
+  }
+}
