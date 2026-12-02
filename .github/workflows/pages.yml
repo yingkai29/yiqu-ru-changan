@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -16,42 +17,84 @@ jobs:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - name: Stage the verified game release
+      - uses: actions/checkout@v4
+      - name: Retrieve the previous release for verification
+        if: ${{ hashFiles('game/index.html') == '' }}
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46649874859
+          name: github-pages
+          path: ${{ runner.temp }}/previous-release
+      - name: Stage only files matching the original game
+        if: ${{ hashFiles('game/index.html') == '' }}
         env:
-          FILE_MANIFEST: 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
+          TREE: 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
+          PREVIOUS_RELEASE: ${{ runner.temp }}/previous-release
         run: |
           python3 - <<'PY'
-          import base64, gzip, os, subprocess
+          import base64
+          import gzip
+          import hashlib
+          import os
+          import re
+          import subprocess
+          import tarfile
           from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
           from urllib.parse import quote
 
-          base = 'https://yiqu-ru-changan.halinhthat2225.chatgpt.site/'
-          files = gzip.decompress(base64.b64decode(os.environ['FILE_MANIFEST'])).decode().splitlines()
-          if len(files) != 256:
-              raise ValueError('Unexpected number of release files')
+          tree = gzip.decompress(base64.b64decode(os.environ['TREE'])).split(b'\0')
+          entries = []
+          for entry in filter(None, tree):
+              metadata, path = entry.split(b'\t', 1)
+              mode, kind, expected = metadata.decode().split()
+              assert mode == '100644' and kind == 'blob'
+              entries.append((path.decode(), expected))
+          assert len(entries) == 256
 
-          def download(name):
-              target = Path('site') / name
+          def git_hash(data):
+              header = f'blob {len(data)}\0'.encode()
+              return hashlib.sha1(header + data).hexdigest()
+
+          def verified_bytes(data, name, expected):
+              candidates = [data]
+              if name.endswith(('.html', '.css', '.js', '.svg', '.json', '.txt', '.md')):
+                  if name.endswith('.html'):
+                      data = re.sub(rb'<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument.*?</script>(?=</body>)', b'', data, flags=re.S)
+                  candidates.extend((data, data.replace(b'\r\n', b'\n')))
+              return next((candidate for candidate in candidates if git_hash(candidate) == expected), None)
+
+          previous_files = {}
+          previous = Path(os.environ['PREVIOUS_RELEASE']) / 'artifact.tar'
+          if previous.is_file():
+              with tarfile.open(previous) as archive:
+                  for member in archive:
+                      if member.isfile():
+                          previous_files[member.name.removeprefix('./')] = archive.extractfile(member).read()
+
+          def restore(entry):
+              path, expected = entry
+              name = path.removeprefix('game/')
+              previous_data = previous_files.get(name)
+              data = None if previous_data is None else verified_bytes(previous_data, name, expected)
+              if data is None:
+                  url = 'https://yiqu-ru-changan.halinhthat2225.chatgpt.site/' + quote(name)
+                  response = subprocess.check_output(['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '3', '--max-time', '60', url])
+                  data = verified_bytes(response, name, expected)
+              if data is None:
+                  raise ValueError(f'File differs from the original: {name}')
+              target = Path(path)
               target.parent.mkdir(parents=True, exist_ok=True)
-              url = base + quote(name)
-              subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '3', '--max-time', '90', '--output', str(target), url], check=True)
-              data = target.read_bytes()
-              if not data or (target.suffix != '.html' and data.lstrip().lower().startswith((b'<!doctype html', b'<html'))):
-                  raise ValueError(f'Unexpected response for {name}')
+              target.write_bytes(data)
 
           with ThreadPoolExecutor(max_workers=8) as pool:
-              list(pool.map(download, files))
-          home = Path('site/index.html').read_text()
-          if '<title>一曲入长安</title>' not in home or 'changan-build' not in home:
-              raise ValueError('Unexpected game homepage')
-          for name, size in {'assets/video/PV01.mp4': 16653202, 'assets/finale/eastern-thought.mp3': 10477322, 'chapters/assets/city.png': 2824730}.items():
-              if (Path('site') / name).stat().st_size != size:
-                  raise ValueError(f'Unexpected media size for {name}')
-          print(f'Verified {len(files)} release files and the game homepage')
+              list(pool.map(restore, entries))
+          print(f'Verified {len(entries)} game files')
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: game
       - id: publish
         uses: actions/deploy-pages@v4
