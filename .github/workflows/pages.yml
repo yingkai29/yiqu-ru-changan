@@ -63,8 +63,6 @@ jobs:
           def verified_bytes(data, name, expected):
               candidates = [data]
               if name.endswith(('.html', '.css', '.js', '.svg', '.json', '.txt', '.md')):
-                  if name.endswith('.html'):
-                      data = re.sub(rb'<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument.*?</script>(?=</body>)', b'', data, flags=re.S)
                   candidates.extend((data, data.replace(b'\r\n', b'\n')))
               return next((candidate for candidate in candidates if git_hash(candidate) == expected), None)
 
