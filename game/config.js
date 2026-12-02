@@ -1,8 +1,10 @@
-/* Editable media and narrative contract. The original PV01 plays to its real end. */
+/* The web and local copies of PV01 play to the same ending. */
 window.CHANGAN = {
  version: '1.0.0', saveKey: 'yiqu-changan-prologue-v1',
  media: {
-  videoA: 'assets/video/PV01.mp4',
+  videoA: location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    ? 'assets/video/PV01.mp4'
+    : 'assets/video/PV01-web.mp4',
   cover: 'assets/scenes/cover.webp', keeper: 'assets/scenes/keeper.webp',
   scroll: 'assets/scenes/scroll.webp', filmStart: 'assets/scenes/video-start.webp',
   filmEnd: 'assets/scenes/video-end.webp',
